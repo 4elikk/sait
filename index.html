@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход по секретному коду</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        input, button { padding: 10px; margin: 10px; width: 80%; }
+        #error { color: red; display: none; }
+        .hidden-content { display: none; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Доступ закрыт</h1>
+        <p>Введите кодовое слово для входа:</p>
+        <input type="password" id="passwordInput" placeholder="Ваш секретный код">
+        <button onclick="checkPassword()">Войти</button>
+        <p id="error">Неверный код! Попробуйте снова.</p>
+
+        <!-- Секция со скрытым контентом, который появится здесь же -->
+        <div id="secretContent" class="hidden-content">
+            <h2>🎉 Добро пожаловать!</h2>
+            <p>Это ваш защищенный контент. Вы успешно ввели правильный код.</p>
+            <!-- Ссылка на отдельную секретную страницу -->
+            <p>👉 <a href="secret.html" id="secretLink">Перейти на расширенную секретную страницу</a></p>
+        </div>
+    </div>
+
+    <script>
+        // 🔑 ВАШ СЕКРЕТНЫЙ КОД. Замените "МойПароль123" на любое слово.
+        const SECRET_CODE = "123456";
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const errorElement = document.getElementById('error');
+            const secretContent = document.getElementById('secretContent');
+
+            if (input === SECRET_CODE) {
+                // Пароль верный: прячем форму, показываем контент
+                document.querySelector('h1').textContent = '✅ Доступ открыт!';
+                document.querySelector('p').style.display = 'none';
+                document.getElementById('passwordInput').style.display = 'none';
+                document.querySelector('button').style.display = 'none';
+                errorElement.style.display = 'none';
+                secretContent.style.display = 'block';
+
+                // Также активируем ссылку на secret.html (добавляем код в URL для проверки)
+                const link = document.getElementById('secretLink');
+                link.href = `secret.html?code=${encodeURIComponent(input)}`;
+            } else {
+                // Пароль неверный: показываем ошибку
+                errorElement.style.display = 'block';
+            }
+        }
+
+        // Разрешаем нажимать Enter в поле ввода
+        document.getElementById('passwordInput').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
